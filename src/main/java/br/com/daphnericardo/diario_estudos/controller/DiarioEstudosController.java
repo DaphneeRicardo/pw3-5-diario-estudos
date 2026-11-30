@@ -7,10 +7,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
-
 @RestController
-@RequestMapping("/diarioEstudos")
+@RequestMapping("/api")
 @CrossOrigin("*")
 public class DiarioEstudosController {
 
@@ -21,7 +19,7 @@ public class DiarioEstudosController {
     public List<Tarefa> getTarefa() {return diarioEstudosService.getTarefa();}
 
     @GetMapping("/tarefas/{id}")
-    public List<Tarefa> getTarefaById(@PathVariable Long id)
+    public Tarefa getTarefaById(@PathVariable Long id)
     {return diarioEstudosService.getTarefaById(id);}
 
     @PostMapping("/tarefas")

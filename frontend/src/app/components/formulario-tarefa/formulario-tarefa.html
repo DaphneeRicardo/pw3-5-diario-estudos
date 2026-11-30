@@ -1,0 +1,57 @@
+<div class="container">
+
+  <header>
+    <h1>{{ editando ? 'Editar tarefa' : 'Nova tarefa' }}</h1>
+  </header>
+
+  <p *ngIf="erro" class="erro">{{ erro }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+
+    <div class="campo">
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" formControlName="titulo">
+      <small class="erro" *ngIf="campoInvalido('titulo')">
+        <span *ngIf="form.controls.titulo.errors?.['required']">O título é obrigatório.</span>
+        <span *ngIf="form.controls.titulo.errors?.['minlength']">O título deve ter no mínimo 3 caracteres.</span>
+        <span *ngIf="form.controls.titulo.errors?.['maxlength']">O título deve ter no máximo 255 caracteres.</span>
+      </small>
+    </div>
+
+    <div class="campo">
+      <label for="materia">Matéria</label>
+      <input id="materia" type="text" formControlName="materia">
+      <small class="erro" *ngIf="campoInvalido('materia')">
+        <span *ngIf="form.controls.materia.errors?.['required']">A matéria é obrigatória.</span>
+        <span *ngIf="form.controls.materia.errors?.['maxlength']">A matéria deve ter no máximo 255 caracteres.</span>
+      </small>
+    </div>
+
+    <div class="campo">
+      <label for="dataEntrega">Data de entrega</label>
+      <input id="dataEntrega" type="datetime-local" formControlName="dataEntrega">
+      <small class="erro" *ngIf="campoInvalido('dataEntrega')">
+        A data de entrega é obrigatória.
+      </small>
+    </div>
+
+    <div class="campo">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        <option value="PENDENTE">Pendente</option>
+        <option value="CONCLUIDO">Concluído</option>
+      </select>
+    </div>
+
+    <p class="info">A prioridade é calculada automaticamente pelo sistema.</p>
+
+    <div class="acoes">
+      <button type="submit" [disabled]="salvando">
+        {{ salvando ? 'Salvando...' : 'Salvar' }}
+      </button>
+      <a routerLink="/" class="cancelar">Cancelar</a>
+    </div>
+
+  </form>
+
+</div>

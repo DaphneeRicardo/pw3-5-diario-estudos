@@ -5,7 +5,14 @@
     <p>Organize suas tarefas e acompanhe seus estudos.</p>
   </header>
 
-  <h2>Minhas tarefas</h2>
+  <div class="topo">
+    <h2>Minhas tarefas</h2>
+    <a routerLink="/tarefas/nova" class="botao">+ Nova tarefa</a>
+  </div>
+
+  <p *ngIf="sucesso" class="sucesso">
+    {{ sucesso }}
+  </p>
 
   <p *ngIf="carregando">
     Carregando tarefas...
@@ -48,8 +55,12 @@
 
       <div class="acoes">
 
+        <a class="botao editar" [routerLink]="['/tarefas', tarefa.id, 'editar']">
+          Editar
+        </a>
+
         <button
-          *ngIf="tarefa.status === 'PENDENTE'"
+          *ngIf="tarefa.status === StatusEnum.PENDENTE"
           (click)="concluirTarefa(tarefa.id!)">
           Concluir
         </button>

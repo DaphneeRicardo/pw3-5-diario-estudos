@@ -1,5 +1,7 @@
 create database diarioEstudos;
+GO
 use diarioEstudos;
+GO
 
 create table TBL_TAREFA(
 	ID_TAREFA BIGINT IDENTITY NOT NULL,
@@ -8,4 +10,5 @@ create table TBL_TAREFA(
 	DT_DATA_ENTREGA DATETIME2(6) NULL,
 	TP_STATUS VARCHAR(50) NULL,
 	TP_PRIORIDADE VARCHAR(5) NULL,
+	PRIMARY KEY (ID_TAREFA)
 );

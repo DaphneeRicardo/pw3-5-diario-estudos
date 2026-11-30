@@ -6,7 +6,9 @@ import br.com.daphnericardo.diario_estudos.enums.StatusEnum;
 import br.com.daphnericardo.diario_estudos.repository.TarefaRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
@@ -42,7 +44,7 @@ public class DiarioEstudosService {
 
     public Tarefa getTarefaById(Long id) {
         return tarefaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Tarefa não encontrada"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tarefa não encontrada"));
     }
 
     public List<Tarefa> saveTarefa(Tarefa tarefa) {
@@ -55,6 +57,7 @@ public class DiarioEstudosService {
 
     public List<Tarefa> deleteTarefa(Long id) {
 
+        getTarefaById(id);
         tarefaRepository.deleteById(id);
 
         return tarefaRepository.findAll();

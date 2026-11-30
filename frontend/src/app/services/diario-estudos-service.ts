@@ -10,7 +10,7 @@ export class DiarioEstudosService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:8080/diarioEstudos/tarefas';
+  private apiUrl = 'http://localhost:8080/api/tarefas';
 
   // Listar todas as tarefas
   listarTarefas(): Observable<Tarefa[]> {
